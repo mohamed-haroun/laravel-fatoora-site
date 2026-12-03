@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>laravel-fatoora | ZATCA المرحلة الثانية للارافيل</title>
+<meta name="description" content="Laravel package for ZATCA Phase 2 e-invoicing with an Arabic runbook of the 10 real gateway traps.">
+<style>
+:root{--ink:#14213d;--mut:#5b6478;--acc:#0b6e4f;--bg:#f7f8fa}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8}
+.w{max-width:860px;margin:0 auto;padding:24px}
+h1{font-size:2rem;line-height:1.3}h2{margin-top:2.2rem;border-bottom:2px solid var(--acc);padding-bottom:4px}
+.card{background:#fff;border:1px solid #e3e6ec;border-radius:10px;padding:18px;margin:14px 0}
+.price{font-size:1.6rem;font-weight:700;color:var(--acc)}
+a.btn{display:inline-block;background:var(--acc);color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none}
+.old{text-decoration:line-through;color:var(--mut);font-weight:400;margin-inline-start:10px}
+.warn{background:#fff8e6;border:1px solid #f0d58a}
+code{background:#eef0f4;padding:1px 6px;border-radius:4px;direction:ltr;unicode-bidi:embed}
+.en{direction:ltr;text-align:left;margin-top:3rem;border-top:1px solid #ccd}
+li{margin:4px 0}
+</style>
+</head>
+<body><div class="w">
+<h1>اربط تطبيق Laravel بالمرحلة الثانية من الفوترة الإلكترونية بدون أسابيع من الرفض</h1>
+<p>حزمة <code>laravel-fatoora</code> مع دليل عربي لأخطاء البوابة الحقيقية العشرة. كل خطأ جرّبناه على sandbox هيئة الزكاة والضريبة والجمارك ودوّنّا نص الرسالة والحل.</p>
+
+<h2>المشكلة</h2>
+<p>الحزم المجانية تولّد الـ XML وتترك الجزء الصعب عليك: قواعد الـ CSR، الوسم 7 في الـ QR، hash الـ SignedProperties، أطوال QR فوق 127 بايت، وسلسلة ICV/PIH التي لا يفحصها الـ sandbox.</p>
+
+<h2>ماذا تحصل عليه</h2>
+<ul>
+<li>تسجيل الجهاز: CSR، شهادة الامتثال، شهادة الإنتاج، التجديد.</li>
+<li>فاتورة UBL موقّعة (XAdES) مع QR بالوسوم التسعة.</li>
+<li>الاعتماد والإبلاغ عبر queue مع إعادة المحاولة، وإشعارات الدائن والمدين.</li>
+<li>سلسلة ICV/PIH مضمونة في قاعدة بياناتك، لكل فرع سلسلته.</li>
+<li>فاتورة PDF/A-3 عربية فيها QR والـ XML مضمّن.</li>
+<li>لوحة أخطاء بالعربي بجانب كل رمز، وأمر <code>fatoora:check</code> يكشف المشاكل قبل الإرسال.</li>
+<li>دليل عربي (PDF) للأخطاء العشرة، وأمر واحد يشغّل فاتورة كاملة على الـ sandbox.</li>
+<li>معالجة الأخطاء موثّقة ومختبرة: انقطاع الشبكة، المهلة، 429 و5xx، الفواتير المرفوضة، الشهادة المنتهية أو الخاطئة، OTP منتهي أو غير صحيح، الإرسال المكرر، والبيانات الخاطئة. كل حالة لها معالجة واختبار (ملف <code>docs/error-matrix.md</code>).</li>
+</ul>
+
+<h2>الاختبارات والنتائج</h2>
+<div class="card"><p><b>121 اختباراً (358 تأكيداً) ناجحة بالكامل</b> على Integration Sandbox لهيئة الزكاة بتاريخ 3 ديسمبر 2026 (PHP 8.6، Laravel 13.45). ما اكتشفناه على البوابة وسجّلناه في الدليل:</p>
+<ul>
+<li>الـ sandbox يقبل الفاتورة نفسها مرتين ويقبل uuid مختلفاً في الطلب، لذلك الحماية من التكرار وسلسلة ICV/PIH داخل الحزمة وليست من البوابة.</li>
+<li>الـ sandbox يقبل أي OTP قصير، فالحزمة تتحقق من صيغة الـ OTP (6 أرقام) محلياً خارج الـ sandbox.</li>
+<li>أخطاء 401 تعود بجسم فارغ، وطلب الفاتورة المبسطة إلى نقطة الاعتماد يُرفض برسالة صريحة. كل رد منها مشروح بالعربي في الدليل.</li>
+</ul></div>
+<h2>الأسعار</h2>
+<div class="card"><div>رخصة مشروع واحد (رقم ضريبي واحد) + تحديثات 12 شهراً</div>
+<div class="price"><span id="p1">$149</span><span class="old">$249</span> <small>سعر الإطلاق</small></div><a class="btn" id="buy" href="https://mohamedharoun.gumroad.com/l/laravel-fatoora">اشترِ الحزمة</a></div>
+<div class="card"><div>تركيب جاهز على تطبيقك (Done-for-you): نعمل معك على حسابك وبياناتك من الـ sandbox حتى المحاكاة</div>
+<div class="price">2,000 ريال سعودي، سعر ثابت</div><a class="btn" href="mailto:mohamedharoun230@gmail.com?subject=ZATCA%20setup">اطلب التركيب</a></div>
+
+<h2>ما الذي تم التحقق منه وما الذي لم يتم</h2>
+<div class="card">
+<p><b>تم التحقق على Integration Sandbox (2 و3 ديسمبر 2026):</b> شهادة الامتثال، شهادة الإنتاج، فواتير مبسطة بحالة REPORTED، فواتير قياسية بحالة CLEARED، إشعارات دائن ومدين، QR بأسماء عربية طويلة، وتجديد الشهادة مع استمرار السلسلة.</p>
+</div>
+<div class="card warn">
+<p><b>لم يتم بعد:</b> ربط مفتاحك بشهادة إنتاج حقيقية. الـ sandbox يعيد شهادة نموذجية مشتركة، لذلك يظهر هذا فقط في المحاكاة بـ OTP من منشأة مسجلة بضريبة القيمة المضافة. لم نشغّل المحاكاة أو الإنتاج بعد. التركيب يشمل تنفيذ ذلك معك بحسابك أنت.</p>
+</div>
+
+<h2>لمن</h2>
+<p>مطورون وشركات برمجيات سعودية لديها تطبيق Laravel (المتطلبات: PHP 8.2+ وLaravel 11 إلى 13؛ اختبرنا على PHP 8.6 وLaravel 13 فقط) وتحتاج المرحلة الثانية. الموجة 25: المنشآت المُبلَّغة يجب أن تتكامل قبل 1 فبراير 2027، وتشمل من تجاوزت إيراداتها الخاضعة 187,500 ريال في أي سنة من 2022 إلى 2025
+(<a href="https://zatca.gov.sa/en/MediaCenter/News/Pages/Wave25-E-invoicing.aspx">إعلان الهيئة، 24 يوليو 2026</a>).</p>
+
+<h2>حدود صريحة</h2>
+<p>أنت المسؤول عن بيانات فواتيرك وتسجيلك لدى الهيئة. لا نضمن قبول كل فاتورة لأن القواعد تتغير. المسؤولية محدودة بقيمة الرخصة (راجع نص الرخصة).</p>
+
+<div class="en">
+<h1>Connect your Laravel app to ZATCA Phase 2 without weeks of gateway rejections</h1>
+<p><code>laravel-fatoora</code> is a Laravel package for Phase 2 e-invoicing, with an Arabic runbook of ten real gateway traps. Each one was hit on ZATCA's Integration Sandbox on 2 December 2026, with the exact error text and the fix.</p>
+<ul>
+<li>Onboarding (CSR, compliance CSID, production CSID, renewal), signed UBL XML, nine-tag QR.</li>
+<li>Clearance and reporting with queue and retry, credit and debit notes.</li>
+<li>ICV/PIH chain guaranteed in your database, per branch.</li>
+<li>Arabic PDF/A-3 invoice, Arabic error dashboard, <code>fatoora:check</code> pre-flight.</li>
+<li>Documented and tested error handling: network failure, timeout, 429/5xx, rejected invoices, expired or wrong certificate, expired or invalid OTP, duplicate submission, bad input (<code>docs/error-matrix.md</code>).</li>
+<li><b>121 tests (358 assertions) pass</b> against the ZATCA Integration Sandbox, 3 December 2026 (PHP 8.6, Laravel 13.45). The sandbox accepts the same invoice twice and any short OTP, so duplicate and ICV/PIH protection lives in the package, not the gateway.</li>
+</ul>
+<p><b>Price:</b> <span id="p2">$149</span> <s>$249</s> launch price, per project (one VAT number), 12 months of updates. Done-for-you onboarding: SAR 2,000 fixed.</p>
+<p><b>Verified:</b> everything above on the sandbox. <b>Not yet verified:</b> binding your key to a real production certificate. The sandbox returns a shared sample certificate, so this needs a Simulation OTP from a VAT-registered taxpayer. We have not run Simulation or Production yet.</p>
+<p><a class="btn" href="https://mohamedharoun.gumroad.com/l/laravel-fatoora">Buy on Gumroad</a> <a class="btn" href="mailto:mohamedharoun230@gmail.com?subject=ZATCA%20setup">Email for onboarding</a></p>
+</div>
+</div>
+
+</body></html>
