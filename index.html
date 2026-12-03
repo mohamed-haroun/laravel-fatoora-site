@@ -13,7 +13,6 @@ h1{font-size:2rem;line-height:1.3}h2{margin-top:2.2rem;border-bottom:2px solid v
 .card{background:#fff;border:1px solid #e3e6ec;border-radius:10px;padding:18px;margin:14px 0}
 .price{font-size:1.6rem;font-weight:700;color:var(--acc)}
 a.btn{display:inline-block;background:var(--acc);color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none}
-.old{text-decoration:line-through;color:var(--mut);font-weight:400;margin-inline-start:10px}
 .warn{background:#fff8e6;border:1px solid #f0d58a}
 code{background:#eef0f4;padding:1px 6px;border-radius:4px;direction:ltr;unicode-bidi:embed}
 .en{direction:ltr;text-align:left;margin-top:3rem;border-top:1px solid #ccd}
@@ -48,7 +47,7 @@ li{margin:4px 0}
 </ul></div>
 <h2>الأسعار</h2>
 <div class="card"><div>رخصة مشروع واحد (رقم ضريبي واحد) + تحديثات 12 شهراً</div>
-<div class="price"><span id="p1">$149</span><span class="old">$249</span> <small>سعر الإطلاق</small></div><a class="btn" id="buy" href="https://mohamedharoun.gumroad.com/l/laravel-fatoora">اشترِ الحزمة</a></div>
+<div class="price"><span id="p1">$149</span></div><a class="btn" id="buy" href="https://mohamedharoun.gumroad.com/l/laravel-fatoora">اشترِ الحزمة</a></div>
 <div class="card"><div>تركيب جاهز على تطبيقك (Done-for-you): نعمل معك على حسابك وبياناتك من الـ sandbox حتى المحاكاة</div>
 <div class="price">2,000 ريال سعودي، سعر ثابت</div><a class="btn" href="mailto:mohamedharoun230@gmail.com?subject=ZATCA%20setup">اطلب التركيب</a></div>
 
@@ -78,10 +77,11 @@ li{margin:4px 0}
 <li>Documented and tested error handling: network failure, timeout, 429/5xx, rejected invoices, expired or wrong certificate, expired or invalid OTP, duplicate submission, bad input (<code>docs/error-matrix.md</code>).</li>
 <li><b>121 tests (358 assertions) pass</b> against the ZATCA Integration Sandbox, 3 December 2026 (PHP 8.6, Laravel 13.45). The sandbox accepts the same invoice twice and any short OTP, so duplicate and ICV/PIH protection lives in the package, not the gateway.</li>
 </ul>
-<p><b>Price:</b> <span id="p2">$149</span> <s>$249</s> launch price, per project (one VAT number), 12 months of updates. Done-for-you onboarding: SAR 2,000 fixed.</p>
+<p><b>Price:</b> <span id="p2">$149</span> per project (one VAT number), 12 months of updates. Done-for-you onboarding: SAR 2,000 fixed.</p>
 <p><b>Verified:</b> everything above on the sandbox. <b>Not yet verified:</b> binding your key to a real production certificate. The sandbox returns a shared sample certificate, so this needs a Simulation OTP from a VAT-registered taxpayer. We have not run Simulation or Production yet.</p>
 <p><a class="btn" href="https://mohamedharoun.gumroad.com/l/laravel-fatoora">Buy on Gumroad</a> <a class="btn" href="mailto:mohamedharoun230@gmail.com?subject=ZATCA%20setup">Email for onboarding</a></p>
 </div>
 </div>
 
 </body></html>
+
